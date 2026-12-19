@@ -53,6 +53,9 @@ on:
         required: true
         type: string
 
+permissions:
+  contents: read
+
 jobs:
   prepare:
     name: Checks parameters and sets vars
@@ -97,6 +100,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     needs: prepare
+    permissions:
+      contents: read
+      packages: write
 
     steps:
       - name: Checkout code

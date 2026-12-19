@@ -34,6 +34,9 @@ on:
         required: true
         type: string
 
+permissions:
+  contents: read
+
 jobs:
   prepare:
     name: Checks parameters and sets vars
@@ -100,6 +103,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     needs: prepare
+    permissions:
+      contents: read
+      packages: write
 
     steps:
       - name: Checkout code
@@ -154,6 +160,9 @@ jobs:
     runs-on: linux-arm64-2core
     timeout-minutes: 12
     needs: prepare
+    permissions:
+      contents: read
+      packages: write
 
     steps:
       - name: Checkout code
@@ -210,6 +219,10 @@ jobs:
       - publish_x86
       - publish_aarch64
     uses: ./.github/workflows/update_multiarch_manifest.yaml
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
     with:
       version_tag: ${{needs.prepare.outputs.version_tag}}
       docker_hub: ${{ inputs.docker_hub }}
@@ -239,6 +252,9 @@ jobs:
       - prepare
       - publish_x86
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
     steps:
       - name: Login to GHCR
         uses: docker/login-action@v4
@@ -269,6 +285,9 @@ jobs:
       - prepare
       - publish_aarch64
     runs-on: linux-arm64-2core
+    permissions:
+      contents: read
+      packages: read
     steps:
       - name: Login to GHCR
         uses: docker/login-action@v4
@@ -302,6 +321,10 @@ jobs:
       - smoke_x86
       - smoke_aarch64
     uses: ./.github/workflows/update_multiarch_manifest.yaml
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
     with:
       version_tag: latest
       docker_hub: ${{ inputs.docker_hub }}

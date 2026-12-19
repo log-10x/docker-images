@@ -53,6 +53,9 @@ on:
         description: Fluentd
         default: true
 
+permissions:
+  contents: read
+
 jobs:
   prepare:
     name: Checks parameters and sets vars
@@ -101,6 +104,10 @@ jobs:
     uses: ./.github/workflows/publish_10x_forwarder.yaml
     needs:
       - prepare
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
     with:
       release_version: ${{ needs.prepare.outputs.release_version }}
       docker_hub: ${{ inputs.docker_hub }}
@@ -115,6 +122,10 @@ jobs:
     uses: ./.github/workflows/publish_10x_forwarder.yaml
     needs:
       - prepare
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
     with:
       release_version: ${{ needs.prepare.outputs.release_version }}
       docker_hub: ${{ inputs.docker_hub }}
@@ -133,6 +144,10 @@ jobs:
     uses: ./.github/workflows/publish_10x_forwarder.yaml
     needs:
       - prepare
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
     with:
       release_version: ${{ needs.prepare.outputs.release_version }}
       docker_hub: ${{ inputs.docker_hub }}
@@ -146,6 +161,10 @@ jobs:
     uses: ./.github/workflows/publish_10x_forwarder.yaml
     needs:
       - prepare
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
     with:
       release_version: ${{ needs.prepare.outputs.release_version }}
       docker_hub: ${{ inputs.docker_hub }}
@@ -160,6 +179,10 @@ jobs:
     uses: ./.github/workflows/publish_10x_forwarder.yaml
     needs:
       - prepare
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
     with:
       release_version: ${{ needs.prepare.outputs.release_version }}
       docker_hub: ${{ inputs.docker_hub }}

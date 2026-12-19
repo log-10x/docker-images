@@ -41,6 +41,10 @@ on:
         type: boolean
         description: Publish Compiler
         default: true
+
+permissions:
+  contents: read
+
 jobs:
   prepare:
     name: Resolve version
@@ -68,6 +72,10 @@ jobs:
     needs: prepare
     name: Pipeline
     uses: ./.github/workflows/publish_10x_pipeline.yaml
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
     with:
       release_version: ${{ needs.prepare.outputs.release_version }}
       docker_hub: ${{ inputs.docker_hub }}
@@ -83,6 +91,10 @@ jobs:
       - Pipeline
     name: Compiler
     uses: ./.github/workflows/publish_10x_compiler.yaml
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
     with:
       release_version: ${{ needs.prepare.outputs.release_version }}
       docker_hub: ${{ inputs.docker_hub }}
@@ -93,6 +105,10 @@ jobs:
     needs: prepare
     name: Quarkus
     uses: ./.github/workflows/publish_10x_quarkus.yaml
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
     with:
       release_version: ${{ needs.prepare.outputs.release_version }}
       docker_hub: ${{ inputs.docker_hub }}
@@ -104,6 +120,10 @@ jobs:
     needs: prepare
     name: Edge
     uses: ./.github/workflows/publish_10x_edge.yaml
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
     with:
       release_version: ${{ needs.prepare.outputs.release_version }}
       docker_hub: ${{ inputs.docker_hub }}
@@ -119,6 +139,10 @@ jobs:
       - Quarkus
     name: Lambda
     uses: ./.github/workflows/publish_10x_lambda.yaml
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
     with:
       release_version: ${{ needs.prepare.outputs.release_version }}
       docker_hub: ${{ inputs.docker_hub }}
@@ -135,6 +159,9 @@ jobs:
       - prepare
     name: Lambda Native
     uses: ./.github/workflows/publish_10x_lambda_native.yaml
+    permissions:
+      contents: read
+      packages: write
     with:
       release_version: ${{ needs.prepare.outputs.release_version }}
       docker_hub: ${{ inputs.docker_hub }}

@@ -1,27 +1,25 @@
-# 🔟❎ Quarkus
+# quarkus-10x: the Retriever image
 
-Docker image of a [Quarkus](https://quarkus.io/) server capable of invoking [Log10x pipelines](https://doc.log10x.com/engine/pipeline/) on demand with the [Log10x compiler](https://doc.log10x.com/engine/flavors/) capabilities.
+Runs the Log10x Retriever on Kubernetes: it indexes, queries and streams logs kept in object storage.
 
 ## Quick start
 
-Run the latest release with:
-``` console
-docker run ghcr.io/log-10x/log10x-quarkus:latest
+Deploy it with the [Retriever chart](https://github.com/log-10x/helm-charts/tree/main/charts/retriever).
+
+To run the image alone:
+
+```console
+docker run ghcr.io/log-10x/quarkus-10x:latest
 ```
 
-The image ships with a built-in limited license. For the full engine, download your own from [console.log10x.com](https://console.log10x.com) and pass it as `-e TENX_LICENSE_KEY="$(cat license.jwt)"`. See [log10x.com/pricing](https://www.log10x.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=docker-images&utm_content=inline).
+For volumes, settings and examples, see the [Docker guide](https://doc.log10x.com/install/docker/).
 
-## Under the hood
+## Licence
 
-This image is built on [Quarkus](https://quarkus.io/), the Supersonic Subatomic Java Framework.
+The Log10x engine is free on up to 10 nodes with no licence token, and priced per node above that. See [pricing](https://www.log10x.com/pricing).
 
-Additionally, this image is bundled with all the tools that are required by the Log10x compiler to work:
+To use your own [licence](https://doc.log10x.com/manage/license/), pass it to the container:
 
-- binutils and python39, which are needed for the [compile](https://doc.log10x.com/compile/) pipeline
-- [Fluentbit](https://fluentbit.io/), allowing pipeline output to be emitted to your destination of choice.
-
-Visit our [Docker deployment](https://doc.log10x.com/install/docker/) documentation for more info about using this image.
-
-## K8 Deployment
-
-Want to deploy a cluster of Log10x quarkus servers to K8? Check out the [Log10x Quarkus Helm Chart](https://github.com/log-10x/helm-charts/tree/main/charts/log10x-quarkus)
+```console
+-e TENX_LICENSE_KEY="$(cat license.jwt)"
+```

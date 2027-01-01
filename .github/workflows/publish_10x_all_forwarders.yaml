@@ -136,8 +136,8 @@ jobs:
   # No publish_latest on Fluent Bit or Fluentd, deliberately, not by oversight.
   # Both images are retired image-swap builds; the current model runs edge-10x as
   # a sidecar. A mutable convenience tag on a retired build path only advertises
-  # a path we have moved off. Reasoning and the conditions for reversing it:
-  # fwd/fluentd/DEPRECATED.md.
+  # a path we have moved off. If either returns to an embedded build, set
+  # publish_latest: true on its standard job and not on its debug job.
   fluent-bit:
     if: ${{ inputs.publish_fluent_bit }}
     name: Fluent-Bit
